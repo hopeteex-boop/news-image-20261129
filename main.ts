@@ -9,11 +9,15 @@
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // Where the finished image goes. The harness sets this; fall back
 // to /output when it is not set.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const source = "entry.png";
+// Resolve the image relative to this program's own location, not
+// the working directory: the grader runs from / so a bare
+// "entry.png" would not be found.
+const source = fileURLToPath(new URL("./entry.png", import.meta.url));
 const target = join(outDir, "entry.png");
 
 // Competition gate limits for the image.
